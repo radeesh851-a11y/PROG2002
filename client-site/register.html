@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Register</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a href="index.html">← Home</a>
+  <h1>Register</h1>
+  <div id="eventInfo"></div>
+  <form id="regForm">
+    <label>Full name <input name="full_name" required minlength="2" /></label>
+    <label>Email <input name="email" type="email" required /></label>
+    <label>Phone <input name="phone" /></label>
+    <label>Tickets <input name="num_tickets" type="number" min="1" value="1" required /></label>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="msg"></p>
+
+  <script>
+    const API = "https://24415439.it.scu.edu.au/api";
+    const params = new URLSearchParams(location.search);
+    const event_id = Number(params.get('id'));
+
+    // Show selected event info
+    fetch(`${API}/events/${event_id}`).then(r => r.json()).then(({event}) => {
+      document.getElementById('eventInfo').innerHTML =
+        `<h2>${event.title}</h2><p>${new Date(event.date).toLocaleString()} @ ${event.venue ?? ''}</p>`;
+    });
+
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      payload.event_id = event_id;
+      payload.num_tickets = Number(payload.num_tickets);
+
+      if (!payload.full_name || !payload.email || payload.num_tickets <= 0) {
+        return document.getElementById('msg').textContent = 'Please fill required fields correctly.';
+      }
+
+      const res = await fetch(`${API}/registrations`, {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        document.getElementById('msg').textContent = 'Registration successful!';
+        setTimeout(() => location.href = `/event?id=${event_id}`, 1000);
+      } else {
+        const err = await res.json().catch(()=>({message:'Error'}));
+        document.getElementById('msg').textContent = err.message || 'Error';
+      }
+    });
+  </script>
+</body>
+</html>

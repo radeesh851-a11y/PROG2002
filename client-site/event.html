@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Event Details</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a href="index.html">← Back</a>
+  <div id="event"></div>
+  <h2>Registrations</h2>
+  <div id="regs"></div>
+  <p><a id="registerBtn" href="#">Register for this event</a></p>
+
+  <script>
+    const API = "https://24415439.it.scu.edu.au/api";
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+
+    fetch(`${API}/events/${id}`)
+      .then(r => r.json())
+      .then(({event, registrations}) => {
+        document.getElementById('event').innerHTML = `
+          <h1>${event.title}</h1>
+          <p>${new Date(event.date).toLocaleString()} @ ${event.venue ?? ''}</p>
+          <p>${event.description ?? ''}</p>
+        `;
+        document.getElementById('regs').innerHTML = registrations.length
+          ? `<ul>${registrations.map(r => `
+              <li>
+                <strong>${r.full_name}</strong> • ${r.email} • ${r.num_tickets} ticket(s) • ${new Date(r.date_registered).toLocaleString()}
+              </li>`).join('')}
+            </ul>`
+          : '<em>No registrations yet</em>';
+        document.getElementById('registerBtn').href = `/register?id=${event.id}`;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Charity Events</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <h1>Charity Events</h1>
+  <div id="events"></div>
+
+  <script>
+    const API = "https://24415439.it.scu.edu.au/api";
+    fetch(`${API}/events`)
+      .then(r => r.json())
+      .then(items => {
+        const container = document.getElementById('events');
+        container.innerHTML = items.map(e => `
+          <article class="card">
+            <h3>${e.title}</h3>
+            <p>${new Date(e.date).toLocaleString()} @ ${e.venue ?? ''}</p>
+            <p>Status: ${e.status} • Registrations: ${e.registration_count}</p>
+            <a href="/event?id=${e.id}">View details</a>
+          </article>
+        `).join('');
+      });
+  </script>
+</body>
+</html>

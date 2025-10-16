@@ -1,0 +1,122 @@
+/* === Global layout === */
+:root {
+  --primary: #0057b8;
+  --primary-dark: #003d80;
+  --bg: #f7f9fc;
+  --card-bg: #fff;
+  --border: #dce3ed;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: #222;
+  padding: 2rem;
+}
+
+/* === Navigation === */
+nav {
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+nav a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* === Headings === */
+h1, h2 {
+  color: var(--primary-dark);
+  margin-bottom: 1rem;
+}
+
+/* === Tables === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+thead {
+  background: var(--primary);
+  color: #fff;
+}
+th, td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+tbody tr:hover {
+  background: #eef4ff;
+}
+
+/* === Buttons & Links === */
+button, .btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover, .btn:hover {
+  background: var(--primary-dark);
+}
+.btn-danger {
+  background: #d93025;
+}
+.btn-danger:hover {
+  background: #b61f18;
+}
+
+/* === Forms === */
+form {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  max-width: 600px;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+input, textarea, select {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* === Messages === */
+#msg {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* === Utility === */
+.mt-2 { margin-top: 1rem; }
+.text-center { text-align: center; }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin • Events</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html">Events</a> | <a href="new.html">New Event</a>
+  </nav>
+  <h1>All Events</h1>
+  <div id="list"></div>
+
+  <script>
+    const API = "https://24415439.it.scu.edu.au/api";
+
+    async function load() {
+      const items = await fetch(`${API}/events`).then(r=>r.json());
+      document.getElementById('list').innerHTML = `
+        <table>
+          <thead><tr><th>Title</th><th>Date</th><th>Status</th><th>Regs</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${items.map(e => `
+              <tr>
+                <td>${e.title}</td>
+                <td>${new Date(e.date).toLocaleString()}</td>
+                <td>${e.status}</td>
+                <td>${e.registration_count}</td>
+                <td>
+                  <a href="/edit?id=${e.id}">Edit</a>
+                  <button data-id="${e.id}">Delete</button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+      document.querySelectorAll('button[data-id]').forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm('Are you sure?')) return;
+          const res = await fetch(`${API}/events/${btn.dataset.id}`, { method:'DELETE' });
+          if (res.status === 204) load();
+          else {
+            const err = await res.json().catch(()=>({message:'Error'}));
+            alert(err.message || 'Delete failed');
+          }
+        };
+      });
+    }
+    load();
+  </script>
+</body>
+</html>
